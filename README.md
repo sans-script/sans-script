@@ -29,7 +29,7 @@ _Building and breaking stuff since 2019._
 
 <!--UP_TIME_START-->
 ```text
-Up time: 20 years, 8 months and 8 days
+Up time: 20 years, 8 months and 10 days
 ```
 <!--UP_TIME_END-->
 
@@ -123,9 +123,9 @@ Languages & Technologies: `Node.js` `Angular17` `TypeScript` `Tailwind CSS`
 
 <!--MODEL_RESPONSE_START-->
 ### 🎯 Current Focus
-Deep diving into TypeScript, Python, Java • documenting educational catalogs, refining challenge pipelines, and automating Windows release workflows • 💻⚡
+Deep diving into TypeScript, Python, Java • documenting system architecture, screen flows, and educational catalog modules • 🚀
 
-<div align="center"><strong>Leverage covariant return types in Java and strict type-level template literal inference in TypeScript to enforce domain invariants at compile time.</strong></div>
+<div align="center"><strong>Leverage covariance and contravariance rules in complex type hierarchies to prevent subtle runtime casting bugs across multi-language service boundaries.</strong></div>
 <!--MODEL_RESPONSE_END-->
 
 <div align="center" style="font-size: 12px; color: gray; line-height: 1.5;">
