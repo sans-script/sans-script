@@ -43,6 +43,9 @@ Up time: 20 years, 8 months and 10 days
 <img width="13%" src="https://developers.google.com/static/profile/badges/activity/chrome-devtools/chrome-devtools-user/badge.svg" alt="Chrome DevTools User" title="Chrome DevTools User" style="vertical-align:middle"/>
 <img width="13%" src="https://developers.google.com/static/profile/badges/nvidia-developer/badge.svg" alt="Google Cloud & NVIDIA Community Member" title="Google Cloud & NVIDIA Community Member" style="vertical-align:middle"/>
 <img width="13%" src="https://developers.google.com/static/profile/badges/recognitions/learnings/learnings.svg" alt="Completed Learning Activities across Google's developer ecosystem" title="Completed Learning Activities across Google's developer ecosystem" style="vertical-align:middle"/>
+<img width="13%" src="https://www.gstatic.com/googledevelopers/profile/badges/activity/chrome-devtools/code-whisperer/badge.svg" alt="Used the Sources panel in Chrome DevTools to set a breakpoint and step through JavaScript code" title="Code Whisperer" style="vertical-align:middle"/>
+<img width="13%" src="https://www.gstatic.com/googledevelopers/profile/badges/activity/chrome-devtools/dom-detective/badge.svg" alt="Used the Elements panel in Chrome DevTools to inspect modern web platform features like container queries, subgrid, popover and masonry" title="DOM Detective" style="vertical-align:middle"/>
+<img width="13%" src="https://www.gstatic.com/googledevelopers/profile/badges/activity/chrome-devtools/ai-explorer/badge.svg" alt="Chatted 5 times with AI assistance in Chrome DevTools" title="AI Explorer" style="vertical-align:middle"/>
 </p>
 
 <!--<img  width="100%" src="http://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=sans-script&theme=github_dark"/>-->
