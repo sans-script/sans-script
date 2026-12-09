@@ -10,7 +10,7 @@ import google.generativeai as genai
 
 # Model configuration
 generation_config = {
-    "temperature": 1,
+    "temperature": 0.35,
     "top_p": 0.9,
     "top_k": 50,
     "max_output_tokens": 8192,
@@ -36,24 +36,20 @@ def github_get(path):
         return json.loads(response.read().decode())
 
 def get_github_activity(username='sans-script'):
-    """Get recent GitHub activity and commit messages from the GitHub API"""
+    """Collect repository metadata, recent commits, and concrete file-level changes."""
     try:
         events = github_get(f'/users/{username}/events?per_page=100')
-
-        # Authenticated requests also return private events; never expose those
         events = [e for e in events if e.get('public')]
 
-        repos = []  # most recent first; only repos actually worked on (not starred)
+        repo_candidates = []
         event_types = []
-
-        for event in events[:50]:
+        for event in events:
             event_type = event.get('type', '')
             repo_name = event.get('repo', {}).get('name', '')
-
-            # The profile repo only gets automated README commits
-            if (repo_name and repo_name != f'{username}/{username}' and repo_name not in repos
-                    and event_type in ('PushEvent', 'PullRequestEvent', 'CreateEvent')):
-                repos.append(repo_name)
+            if (repo_name and repo_name != f'{username}/{username}'
+                    and event_type in ('PushEvent', 'PullRequestEvent', 'CreateEvent')
+                    and repo_name not in repo_candidates):
+                repo_candidates.append(repo_name)
 
             if event_type == 'PushEvent':
                 event_types.append('coding')
@@ -63,39 +59,133 @@ def get_github_activity(username='sans-script'):
                 event_types.append('issue')
             elif event_type == 'CreateEvent':
                 event_types.append('created')
-            elif event_type == 'WatchEvent':
-                event_types.append('starred')
 
-        repos = repos[:3]
+        # Supplement the event feed with recently pushed public repositories.
+        # The commit author filter below ensures that repository activity is ours.
+        try:
+            owned_repos = github_get(
+                f'/users/{username}/repos?type=owner&sort=pushed&per_page=30'
+            )
+            for repo in owned_repos:
+                full_name = repo.get('full_name', '')
+                if (full_name and full_name != f'{username}/{username}'
+                        and not repo.get('private') and not repo.get('archived')
+                        and full_name not in repo_candidates):
+                    repo_candidates.append(full_name)
+        except Exception as e:
+            print(f"Could not supplement repositories: {e}")
 
-        # PushEvent payloads no longer carry commits, so read them from each repo
         since = (datetime.now(timezone.utc) - relativedelta(days=30)).strftime('%Y-%m-%dT%H:%M:%SZ')
         commits_count = 0
-        commit_messages = []
-        for repo_name in repos:
-            try:
-                commits = github_get(f'/repos/{repo_name}/commits?author={username}&since={since}&per_page=100')
-            except Exception as e:
-                print(f"Could not fetch commits for {repo_name}: {e}")
-                continue
-            commits_count += len(commits)
-            messages = [c['commit']['message'].split('\n')[0] for c in commits]
-            short_name = repo_name.split('/')[-1]
-            commit_messages += [f"[{short_name}]: {msg}" for msg in messages if not msg.startswith('Merge ')][:2]
+        commit_records = []
+        repository_context = []
 
-        print(f"✓ GitHub activity: {len(repos)} repos, {commits_count} commits, {len(event_types)} events")
+        # Inspect more projects instead of relying on the first three event repositories.
+        for repo_name in repo_candidates[:10]:
+            try:
+                metadata = github_get(f'/repos/{repo_name}')
+                if metadata.get('private') or metadata.get('archived'):
+                    continue
+
+                description = metadata.get('description') or 'No repository description.'
+                language = metadata.get('language') or 'Not reported'
+                topics = metadata.get('topics') or []
+                repository_context.append({
+                    'repository': repo_name,
+                    'description': description[:350],
+                    'primary_language': language,
+                    'topics': topics[:10],
+                    'url': metadata.get('html_url', '')
+                })
+
+                commits = github_get(
+                    f'/repos/{repo_name}/commits?author={username}&since={since}&per_page=5'
+                )
+                commits_count += len(commits)
+                for commit in commits:
+                    commit_data = commit.get('commit', {})
+                    message = commit_data.get('message', '').split('\n')[0]
+                    if message and not message.startswith('Merge '):
+                        commit_records.append({
+                            'repository': repo_name,
+                            'sha': commit.get('sha', ''),
+                            'date': commit_data.get('author', {}).get('date', ''),
+                            'message': message[:240],
+                            'url': commit.get('html_url', '')
+                        })
+            except Exception as e:
+                print(f"Could not inspect {repo_name}: {e}")
+                continue
+
+        commit_records.sort(key=lambda item: item.get('date', ''), reverse=True)
+        recent_commits = [
+            f"[{item['repository'].split('/')[-1]}]: {item['message']}"
+            for item in commit_records[:12]
+        ]
+
+        # Fetch file names and compact patch excerpts for the most recent commits.
+        # This gives the model implementation evidence, not just commit titles.
+        commit_details = []
+        for item in commit_records[:6]:
+            if not item.get('sha'):
+                continue
+            try:
+                detail = github_get(
+                    f"/repos/{item['repository']}/commits/{item['sha']}"
+                )
+                changed_files = []
+                for changed in detail.get('files', [])[:10]:
+                    entry = (
+                        f"{changed.get('filename', 'unknown')} "
+                        f"({changed.get('status', 'modified')}, "
+                        f"+{changed.get('additions', 0)}/-{changed.get('deletions', 0)})"
+                    )
+                    patch = changed.get('patch', '')
+                    if patch:
+                        # Keep a small implementation excerpt while avoiding full-file dumps.
+                        patch_lines = [
+                            line for line in patch.splitlines()
+                            if line.startswith(('+', '-'))
+                            and not line.startswith(('+++', '---'))
+                        ]
+                        excerpt = '\n'.join(patch_lines[:12])[:700]
+                        if excerpt:
+                            entry += f"\nChange excerpt:\n{excerpt}"
+                    changed_files.append(entry)
+
+                commit_details.append({
+                    'repository': item['repository'],
+                    'date': item['date'],
+                    'message': item['message'],
+                    'changed_files': changed_files
+                })
+            except Exception as e:
+                print(f"Could not fetch details for {item['repository']}: {e}")
+
+        print(
+            f"✓ GitHub activity: {len(repository_context)} repos, "
+            f"{commits_count} commits, {len(commit_details)} detailed commits"
+        )
         return {
-            'repos': repos,
+            'repos': [item['repository'] for item in repository_context],
             'commits_count': commits_count,
             'activity_types': list(set(event_types)),
-            'recent_commits': commit_messages[:6]
+            'recent_commits': recent_commits,
+            'repository_context': repository_context,
+            'commit_details': commit_details
         }
     except urllib.error.HTTPError as e:
         print(f"GitHub API HTTP Error {e.code}: {e.reason}")
-        return {'repos': [], 'commits_count': 0, 'activity_types': [], 'recent_commits': []}
+        return {
+            'repos': [], 'commits_count': 0, 'activity_types': [],
+            'recent_commits': [], 'repository_context': [], 'commit_details': []
+        }
     except Exception as e:
         print(f"Could not fetch GitHub activity: {e}")
-        return {'repos': [], 'commits_count': 0, 'activity_types': [], 'recent_commits': []}
+        return {
+            'repos': [], 'commits_count': 0, 'activity_types': [],
+            'recent_commits': [], 'repository_context': [], 'commit_details': []
+        }
 
 def parse_minutes(text):
     """'1 hr 38 mins' -> 98"""
@@ -204,31 +294,51 @@ def generate_model_response(file_path):
 
     recent_commits_list = github_activity['recent_commits']
     commits_context = "\n".join(recent_commits_list) if recent_commits_list else "No recent public commit messages available."
+    repository_context = json.dumps(
+        github_activity.get('repository_context', []), ensure_ascii=False, indent=2
+    )
+    implementation_context = json.dumps(
+        github_activity.get('commit_details', []), ensure_ascii=False, indent=2
+    )
 
     prompt = f"""
-Generate a compact, highly specific "Dev Status Report" for a Software Developer's GitHub README profile based on REAL data.
+Generate a compact, highly specific "Dev Status Report" for a Software Developer's GitHub README profile.
+Use the evidence below to describe what the developer is ACTUALLY building or changing, not what someone using these languages might typically do.
 
-Real data from this week:
-- Programming languages used: {languages_text}
-- Total coding time: {total_minutes} minutes (Activity level: {activity_level})
-- Editor: {wakatime_data['editor']}
-- OS: {wakatime_data['os']}{activity_context}{commits_info}
-- Recent Commit Messages for deep context:
+WEEKLY WORK SIGNALS:
+- WakaTime languages: {languages_text}
+- Total tracked editor time: {total_minutes} minutes (activity level: {activity_level})
+- Primary editor: {wakatime_data['editor']}
+- Operating system: {wakatime_data['os']}
+
+ACTIVE PUBLIC REPOSITORIES (metadata and descriptions):
+{repository_context}
+
+RECENT COMMITS (up to 12, newest first):
 {commits_context}
 
-CRITICAL INSTRUCTIONS:
-1. Focus ONLY on the actual languages used: {languages_text}
-2. Be HONEST about activity level based on the total minutes provided. If time is low, keep descriptions lightweight.
-3. Analyze the provided commit messages to deduce WHAT specific features, architectures, or integrations the user is actually building. Do not hallucinate topics outside this technical scope.
-4. For the RPG tip: It MUST be an advanced engineering pro-tip tailored directly to the architecture implied by the languages ({languages_text}) or commits.
-5. CRITICAL: Strictly AVOID basic, cliché tutorial advice (e.g., "use const instead of let", "use semantic HTML", "remember to write tests"). Focus on clean code architecture, performance optimization, concurrency, or advanced type mechanics.
-6. Write the tip like an RPG loading screen hint - just a single impactful sentence with no prefix, no list format, and no emoji.
-7. Only mention repositories from the data above, by their exact name, without markdown links.
+IMPLEMENTATION EVIDENCE (recent commit file paths, change statistics, and compact diff excerpts):
+{implementation_context}
 
-Respond with ONLY a JSON object with exactly these keys:
-- "focus": one short phrase (max 15 words) with the highly specific technical action or focus area deduced from the commits. It is shown right after "{activity_prefix} {languages_text} •", so do not repeat the languages or start with a similar verb.
-- "emoji": 1-2 relevant emoji.
-- "tip": the advanced RPG loading screen programming tip.
+ACTIVITY INTERPRETATION RULES:
+1. Give the greatest weight to recent implementation evidence (changed files and diff excerpts), then commit messages and repository descriptions. WakaTime languages describe tools used; they do NOT establish the task being performed.
+2. Identify the dominant current project or recurring engineering task from the evidence. Do not assume all repositories are equally active.
+3. Distinguish implementation from documentation. If the recent changes are README, screenshots, docs, or catalog structure, describe documentation/catalog work; do not invent application features.
+4. Do not infer a framework, architecture, API, database, microservice, or technology unless it appears in repository metadata or the supplied commit evidence.
+5. If the evidence is mostly visual/modeling changes, describe the concrete visual or interaction work rather than generic "UI development".
+6. Be honest about activity level. If tracked time is low, use a lightweight activity phrase; never inflate the work.
+7. Do not describe an old project as current merely because it exists in the repository list. Prefer recent commits.
+8. Mention repository names only when useful, and only if they appear in the supplied data.
+
+OUTPUT RULES:
+1. "focus": one concise, specific phrase of at most 15 words. It appears after "{activity_prefix} {languages_text} •", so do not repeat languages or begin with the same activity verb. Describe the actual task, not a generic skill.
+2. "emoji": 1-2 relevant emoji.
+3. "tip": one advanced, practical engineering recommendation directly connected to a verified implementation detail in the evidence. Do not introduce unrelated technologies or hypothetical microservice architectures. If the evidence does not support a specific advanced tip, provide a narrowly scoped principle relevant to the dominant project without pretending it is already implemented.
+4. Avoid repeating the previous day's wording or recycling the same tip. Prefer a different, evidence-backed aspect of the current work.
+5. Avoid generic advice such as "write tests", "use const", or "follow clean code".
+6. The tip must be one impactful sentence, with no prefix, list, or emoji.
+
+Respond with ONLY a JSON object with exactly these keys: "focus", "emoji", "tip".
 """
 
     try:
