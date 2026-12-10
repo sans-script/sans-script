@@ -29,7 +29,7 @@ _Building and breaking stuff since 2019._
 
 <!--UP_TIME_START-->
 ```text
-Up time: 20 years, 8 months and 15 days
+Up time: 20 years, 8 months and 16 days
 ```
 <!--UP_TIME_END-->
 
@@ -126,9 +126,9 @@ Languages & Technologies: `Node.js` `Angular17` `TypeScript` `Tailwind CSS`
 
 <!--MODEL_RESPONSE_START-->
 ### 🎯 Current Focus
-Deep diving into TypeScript, Python, Java • documenting mobile and web user interfaces across active repositories • 💻
+Deep diving into TypeScript, Python, Java • documenting local Windows agent dashboards and structuring learning catalog assets • 🖥️
 
-<div align="center"><strong>Leverage discriminated unions in TypeScript alongside Pydantic models in Python to establish robust type safety contracts across polyglot microservice boundaries.</strong></div>
+<div align="center"><strong>Automate demo screenshot generation in CI using headless browser fixtures to keep README visuals synchronized with evolving UI components.</strong></div>
 <!--MODEL_RESPONSE_END-->
 
 <div align="center" style="font-size: 12px; color: gray; line-height: 1.5;">
