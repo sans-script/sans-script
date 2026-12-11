@@ -29,7 +29,7 @@ _Building and breaking stuff since 2019._
 
 <!--UP_TIME_START-->
 ```text
-Up time: 20 years, 8 months and 16 days
+Up time: 20 years, 8 months and 17 days
 ```
 <!--UP_TIME_END-->
 
@@ -126,9 +126,9 @@ Languages & Technologies: `Node.js` `Angular17` `TypeScript` `Tailwind CSS`
 
 <!--MODEL_RESPONSE_START-->
 ### 🎯 Current Focus
-Deep diving into TypeScript, Python, Java • documenting local Windows agent dashboards and structuring learning catalog assets • 🖥️
+Deep diving into TypeScript, Python, Java • documenting local Windows agent dashboards and structuring learning catalog pipelines • 📊
 
-<div align="center"><strong>Automate demo screenshot generation in CI using headless browser fixtures to keep README visuals synchronized with evolving UI components.</strong></div>
+<div align="center"><strong>Isolate UI snapshot generation scripts from live provider polling routines to ensure screenshot demo builds remain deterministic and independent of flaky quota connections.</strong></div>
 <!--MODEL_RESPONSE_END-->
 
 <div align="center" style="font-size: 12px; color: gray; line-height: 1.5;">
