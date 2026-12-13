@@ -29,7 +29,7 @@ _Building and breaking stuff since 2019._
 
 <!--UP_TIME_START-->
 ```text
-Up time: 20 years, 8 months and 18 days
+Up time: 20 years, 8 months and 19 days
 ```
 <!--UP_TIME_END-->
 
@@ -126,9 +126,9 @@ Languages & Technologies: `Node.js` `Angular17` `TypeScript` `Tailwind CSS`
 
 <!--MODEL_RESPONSE_START-->
 ### 🎯 Current Focus
-Deep diving into TypeScript, Python, Java • documenting AI agent dashboards and structuring official learning catalogs • 🖥️
+Deep diving into TypeScript, Python, Java • documenting Windows AI agent monitoring dashboards and structuring learning resource catalogs • 🖥️
 
-<div align="center"><strong>When orchestrating multi-agent quota monitoring across local runtimes, decouple collector polling intervals from UI rendering cycles to prevent stale state propagation under high CPU load.</strong></div>
+<div align="center"><strong>Automate demo screenshot generation directly within CI pipelines to prevent visual regressions in documentation.</strong></div>
 <!--MODEL_RESPONSE_END-->
 
 <div align="center" style="font-size: 12px; color: gray; line-height: 1.5;">
