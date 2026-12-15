@@ -29,7 +29,7 @@ _Building and breaking stuff since 2019._
 
 <!--UP_TIME_START-->
 ```text
-Up time: 20 years, 8 months and 20 days
+Up time: 20 years, 8 months and 21 days
 ```
 <!--UP_TIME_END-->
 
@@ -126,9 +126,9 @@ Languages & Technologies: `Node.js` `Angular17` `TypeScript` `Tailwind CSS`
 
 <!--MODEL_RESPONSE_START-->
 ### 🎯 Current Focus
-Deep diving into TypeScript, Python, Java • Refactoring piano tutorial video processing and desktop UI with pywebview • 🎹
+Deep diving into TypeScript, Python, Java • building MIDI quantization and MusicXML sheet music export tools for piano tutorials • 🎹
 
-<div align="center"><strong>When wrapping Python video processing backends with pywebview, bundle heavy OpenCV dependencies securely into the PyInstaller distribution while maintaining clean IPC channels for frame navigation.</strong></div>
+<div align="center"><strong>When quantizing raw video-extracted MIDI frames into standard sheet music, implement a strict duration threshold to filter out ghost note triggers and overlapping key release events before calculating beat-grid alignment.</strong></div>
 <!--MODEL_RESPONSE_END-->
 
 <div align="center" style="font-size: 12px; color: gray; line-height: 1.5;">
