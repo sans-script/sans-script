@@ -29,7 +29,7 @@ _Building and breaking stuff since 2019._
 
 <!--UP_TIME_START-->
 ```text
-Up time: 20 years, 8 months and 21 days
+Up time: 20 years, 8 months and 22 days
 ```
 <!--UP_TIME_END-->
 
@@ -126,9 +126,9 @@ Languages & Technologies: `Node.js` `Angular17` `TypeScript` `Tailwind CSS`
 
 <!--MODEL_RESPONSE_START-->
 ### 🎯 Current Focus
-Deep diving into TypeScript, Python, Java • building MIDI quantization and MusicXML sheet music export tools for piano tutorials • 🎹
+Deep diving into TypeScript, Python, Java • building MIDI quantization and MusicXML export tools for piano tutorial videos • 🎹
 
-<div align="center"><strong>When quantizing raw video-extracted MIDI frames into standard sheet music, implement a strict duration threshold to filter out ghost note triggers and overlapping key release events before calculating beat-grid alignment.</strong></div>
+<div align="center"><strong>When quantizing raw frame-extracted MIDI events, enforce strict duration decomposition in your XML exporter to prevent MuseScore from misinterpreting fractional beat grids as tied tuplets.</strong></div>
 <!--MODEL_RESPONSE_END-->
 
 <div align="center" style="font-size: 12px; color: gray; line-height: 1.5;">
