@@ -29,7 +29,7 @@ _Building and breaking stuff since 2019._
 
 <!--UP_TIME_START-->
 ```text
-Up time: 20 years, 8 months and 22 days
+Up time: 20 years, 8 months and 23 days
 ```
 <!--UP_TIME_END-->
 
@@ -126,9 +126,9 @@ Languages & Technologies: `Node.js` `Angular17` `TypeScript` `Tailwind CSS`
 
 <!--MODEL_RESPONSE_START-->
 ### 🎯 Current Focus
-Deep diving into TypeScript, Python, Java • building MIDI quantization and MusicXML export tools for piano tutorial videos • 🎹
+Deep diving into TypeScript, Python, Java • converting piano tutorial videos into engraved MIDI and PDF scores • 🎹
 
-<div align="center"><strong>When quantizing raw frame-extracted MIDI events, enforce strict duration decomposition in your XML exporter to prevent MuseScore from misinterpreting fractional beat grids as tied tuplets.</strong></div>
+<div align="center"><strong>Validate Verovio SVG output structures against expected XML namespaces and element counts in test suites before invoking headless browser PDF generation.</strong></div>
 <!--MODEL_RESPONSE_END-->
 
 <div align="center" style="font-size: 12px; color: gray; line-height: 1.5;">
