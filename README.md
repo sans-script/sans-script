@@ -29,7 +29,7 @@ _Building and breaking stuff since 2019._
 
 <!--UP_TIME_START-->
 ```text
-Up time: 20 years, 8 months and 24 days
+Up time: 20 years, 8 months and 25 days
 ```
 <!--UP_TIME_END-->
 
@@ -126,9 +126,9 @@ Languages & Technologies: `Node.js` `Angular17` `TypeScript` `Tailwind CSS`
 
 <!--MODEL_RESPONSE_START-->
 ### 🎯 Current Focus
-Deep diving into TypeScript, Python, Java • Refining Samsung DeX window management scripts and MIDI tutorial PDF score rendering • 🎹📱
+Deep diving into TypeScript, Python, Java • automating Samsung DeX local server setup and ADB client execution on Android • 📱
 
-<div align="center"><strong>When validating display windowing modes through automated wrapper scripts, ensure shell functions use ShouldProcess verbs to properly support PSScriptAnalyzer rule compliance.</strong></div>
+<div align="center"><strong>When verifying background Java process execution via ADB shell commands, ensure output redirection safely isolates exit status checks from pipe failures by explicitly querying the stored server PID.</strong></div>
 <!--MODEL_RESPONSE_END-->
 
 <div align="center" style="font-size: 12px; color: gray; line-height: 1.5;">
