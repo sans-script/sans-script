@@ -29,7 +29,7 @@ _Building and breaking stuff since 2019._
 
 <!--UP_TIME_START-->
 ```text
-Up time: 20 years, 9 months and 4 days
+Up time: 20 years, 9 months and 5 days
 ```
 <!--UP_TIME_END-->
 
@@ -126,9 +126,9 @@ Languages & Technologies: `Node.js` `Angular17` `TypeScript` `Tailwind CSS`
 
 <!--MODEL_RESPONSE_START-->
 ### 🎯 Current Focus
-Deep diving into TypeScript, Python, Java • quantitatively analyzing LLM embedding space geometry and running robustness ablations • 📊
+Deep diving into TypeScript, Python, Java • llm embedding space geometry analysis and robustness ablation studies in [ENSy](https://github.com/sans-script/ENSy) • 📊
 
-<div align="center"><strong>Pin downstream dependency locks like fastapi and starlette alongside exact workstation seeds to ensure reproducible numerical ablations for high-dimensional embeddings.</strong></div>
+<div align="center"><strong>Pin high-risk dependency version bounds with explicit cryptographic hashes in lockfiles to prevent silent supply-chain updates during automated CI runs.</strong></div>
 <!--MODEL_RESPONSE_END-->
 
 <div align="center" style="font-size: 12px; color: gray; line-height: 1.5;">
